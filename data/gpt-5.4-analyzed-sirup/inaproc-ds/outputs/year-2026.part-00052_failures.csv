@@ -1,0 +1,3 @@
+id,paket,error
+63937573,Uji Kehandalan SIPUHH,IndexError: list index out of range
+64000727,Belanja Makanan dan Minuman Rapat,IndexError: list index out of range

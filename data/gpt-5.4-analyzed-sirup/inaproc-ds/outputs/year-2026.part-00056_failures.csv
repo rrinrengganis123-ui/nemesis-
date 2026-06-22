@@ -1,0 +1,3 @@
+id,paket,error
+64142871,Penyediaan Jasa Surat Menyurat,IndexError: list index out of range
+64169919,Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor,IndexError: list index out of range

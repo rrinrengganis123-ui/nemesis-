@@ -1,0 +1,4 @@
+id,paket,error
+64006615,Belanja Alat/Bahan untuk Kegiatan Kantor- Bahan Cetak,IndexError: list index out of range
+64029758,Honorarium Tim Pelaksana Kegiatan Dan Sekretariat Tim Pelaksana Kegiatan,IndexError: list index out of range
+64079076,Belanja Makanan dan Minuman Rapat Pengelolaan Pelayanan Kesehatan Ibu Hamil,IndexError: list index out of range

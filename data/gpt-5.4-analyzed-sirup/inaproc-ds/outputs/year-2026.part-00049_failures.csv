@@ -1,0 +1,6 @@
+id,paket,error
+63863531,Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor,IndexError: list index out of range
+63841777,Belanja Pakaian Batik Tradisional,IndexError: list index out of range
+63905113,Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor,IndexError: list index out of range
+63865274,Belanja Makanan dan Minuman Jamuan Tamu,IndexError: list index out of range
+63850155,"Belanja Pemeliharaan Alat Angkutan-Alat Angkutan Darat Bermotor-Kendaraan Bermotor Penumpang Sub Kegiatan Penyediaan Jasa Pemeliharaan, Biaya Pemeliharaan, Pajak dan Perizinan Kendaraan Dinas Operasional atau Lapangan",IndexError: list index out of range

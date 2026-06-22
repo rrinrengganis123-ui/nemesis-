@@ -43,7 +43,7 @@ body {
   height: 100%;
 }
 .hdr {
-  background: linear-gradient(135deg, var(--b1), var(--b2));
+  background: #cfe8ff;
   border-bottom: 1px solid var(--bd);
   padding: 12px 24px;
   display: flex;
@@ -69,17 +69,25 @@ body {
   font-size: 14px;
   color: #fff;
   box-shadow: 0 4px 20px rgba(181, 168, 130, 0.25);
+
+  overflow: hidden;
 }
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
 .hdr-t h1 {
   font-size: 15px;
   font-weight: 700;
-  background: linear-gradient(90deg, var(--t1), var(--sage));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #000;
 }
 .hdr-t span {
   font-size: 10.5px;
-  color: var(--t3);
+  color: #000;
 }
 .hdr-r {
   display: flex;
@@ -128,11 +136,12 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 10px;
   padding: 10px 24px;
-  background: var(--b0);
+  background: #dcebff;
   flex-shrink: 0;
 }
 .kc {
-  background: var(--b2);
+  background: #ffdfe8;
+  color: #000;
   border: 1px solid var(--bd);
   border-radius: 10px;
   padding: 12px 14px;
@@ -159,20 +168,28 @@ body {
 }
 .kl {
   font-size: 9.5px;
-  color: var(--t3);
+  color: #000 !important;
   text-transform: uppercase;
   letter-spacing: 0.8px;
   font-weight: 600;
   margin-bottom: 5px;
 }
+
+.ks {
+  background: #ffdfe8;
+  border: 1px solid #f3b8c8;
+  border-radius: 12px;
+}
+
 .kv {
   font-family: 'JetBrains Mono', monospace;
   font-size: 19px;
   font-weight: 700;
+  color: #000 !important;
 }
-.ks {
+.kd {
   font-size: 10px;
-  color: var(--t2);
+  color: #000;
   margin-top: 2px;
 }
 .ml {
@@ -357,7 +374,8 @@ body {
   color: var(--t3);
 }
 .sb {
-  background: var(--b1);
+  background: #dcebff;
+  color: #000;
   border-left: 1px solid var(--bd);
   display: flex;
   flex-direction: column;
@@ -376,11 +394,11 @@ body {
   border-radius: 7px;
   font-size: 11px;
   font-weight: 600;
-  color: var(--t3);
+  color: #000;
   cursor: pointer;
   transition: all 0.2s;
-  border: none;
-  background: none;
+  border: 1px solid #f3b8c8;
+  background: #ffdfe8;
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 .stb:hover {
@@ -699,6 +717,7 @@ body {
   }
   .hdr-t h1 {
     font-size: 13.5px;
+    color: #000;
   }
   .mc {
     height: 40vh;
@@ -748,7 +767,8 @@ body {
   display: flex;
 }
 .modal {
-  background: var(--b0);
+  background: #dcebff;
+  color: #000;
   width: 100%;
   height: 100%;
   display: flex;
@@ -756,10 +776,11 @@ body {
   overflow: hidden;
 }
 .modal-top {
-  background: linear-gradient(135deg, var(--b1), var(--b2));
+  background: #cfe8ff;
   border-bottom: 1px solid var(--bd);
   padding: 16px 28px;
   flex-shrink: 0;
+  color: #000;
 }
 .modal-top-row {
   display: flex;
@@ -799,14 +820,14 @@ body {
   gap: 10px;
 }
 .mkp {
-  background: var(--b0);
+  background: #ffdfe8;
   border: 1px solid var(--bd);
   border-radius: 8px;
   padding: 10px 12px;
 }
 .mkp-l {
   font-size: 8.5px;
-  color: var(--t3);
+  color: #000;
   text-transform: uppercase;
   letter-spacing: 0.6px;
   font-weight: 600;
@@ -816,12 +837,22 @@ body {
   font-family: 'JetBrains Mono', monospace;
   font-size: 15px;
   font-weight: 700;
+  color: #000;
 }
 .modal-body {
   flex: 1;
   overflow-y: auto;
   padding: 16px 28px;
 }
+
+.modal-top h1,
+.modal-top h2,
+.modal-top h3,
+.modal-top span,
+.modal-top div {
+  color: #000;
+}
+
 .modal-body::-webkit-scrollbar {
   width: 5px;
 }
@@ -1136,4 +1167,162 @@ body {
   .chk {
     justify-content: flex-start;
   }
+}
+
+.sb input[type="search"],
+.sb input[type="text"] {
+  background: #ffdfe8;
+  color: #000;
+  border: 1px solid #f3b8c8;
+}
+.sb input[type="search"]::placeholder,
+.sb input[type="text"]::placeholder {
+  color: #444;
+}
+
+.modal input,
+.modal select {
+  color: #000;
+}
+
+.modal-top + .modal-body > div:first-child > div {
+  background: #ffdfe8 !important;
+  border: 1px solid #f3b8c8 !important;
+  color: #000 !important;
+}
+
+.modal-body .kv,
+.modal-body .kl {
+  color: #000 !important;
+}
+
+.modal-body .ks {
+  background: #ffdfe8 !important;
+  border: 1px solid #f3b8c8 !important;
+  color: #000 !important;
+}
+
+.modal-body > div:first-child > div {
+  background: #ffdfe8 !important;
+  border: 1px solid #f3b8c8 !important;
+}
+
+/* Fix warna teks card mkp */
+.mkp .mkp-l,
+.mkp .mkp-v {
+  color: #000 !important;
+}
+
+/* Fix warna teks mini-stat cards */
+.mini-stat span,
+.mini-stat strong {
+  color: #000 !important;
+}
+
+/* Fix warna header tabel */
+.rtbl thead th {
+  background: #ffdfe8 !important;
+  color: #000 !important;
+  border-bottom: 1px solid #f3b8c8 !important;
+}
+
+/* Fix warna modal filters */
+.modal-filters input,
+.modal-filters select {
+  background: #ffdfe8 !important;
+  color: #000 !important;
+  border: 1px solid #f3b8c8 !important;
+}
+
+.modal-filters input::placeholder {
+  color: #555 !important;
+}
+
+/* Fix semua teks tabel menjadi hitam */
+.rtbl tbody td {
+  color: #000 !important;
+}
+
+.rtbl .pkg {
+  color: #000 !important;
+}
+
+.rtbl .mono {
+  color: #000 !important;
+}
+
+.tbl-owner {
+  color: #000 !important;
+}
+
+.tbl-sub {
+  color: #000 !important;
+}
+
+.reason {
+  color: #000 !important;
+}
+
+.modal-cnt {
+  color: #000 !important;
+}
+
+.modal-footer {
+  color: #000 !important;
+}
+
+/* Fix warna dropdown sort-bar */
+.sort-bar select {
+  background: #ffdfe8 !important;
+  color: #000 !important;
+  border: 1px solid #f3b8c8 !important;
+}
+
+.sort-bar select option {
+  background: #ffdfe8 !important;
+  color: #000 !important;
+}
+
+.sort-bar label {
+  color: #000 !important;
+}
+
+/* Fix warna card list paket */
+.pi {
+  background: #ffdfe8 !important;
+  border: 1px solid #f3b8c8 !important;
+  color: #000 !important;
+}
+
+.pi:hover {
+  background: #ffc8d8 !important;
+}
+
+.pi .pn {
+  color: #000 !important;
+}
+
+.pi .ppv {
+  color: #000 !important;
+}
+
+.pi .ppl {
+  color: #000 !important;
+}
+
+.pi .pst {
+  color: #000 !important;
+}
+
+.pi .pst strong {
+  color: #000 !important;
+}
+
+.pi .waste-label,
+.pi .waste-val {
+  color: #c0003c !important;
+}
+
+.pi .owner-mix {
+  color: #333 !important;
 }

@@ -1,0 +1,6 @@
+id,paket,error
+66543381,Belanja Pengelolaan Pelaksanaan Anggaran dan Pembiayaan,IndexError: list index out of range
+66550542,Belanja Barang untuk Dijual/Diserahkan kepada Masyarakat,IndexError: list index out of range
+66522389,biaya paket data pengumpulan data indeks komstrat,IndexError: list index out of range
+66522644,Belanja Alat/Bahan untuk Kegiatan Kantor- Bahan Cetak,IndexError: list index out of range
+66523404,Belanja Makanan dan Minuman Rapat,IndexError: list index out of range

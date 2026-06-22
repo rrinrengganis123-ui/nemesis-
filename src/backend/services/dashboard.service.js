@@ -311,28 +311,76 @@ function queryOwnerPackagesPage(db, ownerType, ownerName, normalizedQuery) {
 }
 
 function getBootstrapPayload(db) {
-  const summaryRow = getNationalSummary(db);
-  const regions = getRegionRows(db).map(mapRegionRow);
-  const provinces = getProvinceRows(db).map(mapProvinceRow);
-  const centralOwners = getOwnerRows(db, 'central').map(mapOwnerRow);
+
+  const BOGOR_KEY = 'region-jawa-barat-kota-bogor';
+
+  const allRegions = getRegionRows(db).map(mapRegionRow);
+
+  const regions = allRegions.filter(
+    r => r.regionKey === BOGOR_KEY
+  );
+
+  const provinces = getProvinceRows(db)
+    .map(mapProvinceRow)
+    .filter(p => p.provinceName === 'Jawa Barat');
+
+  const bogorOwnerNames = db.prepare(`
+    SELECT DISTINCT packages.owner_name
+    FROM package_regions
+    INNER JOIN packages ON packages.id = package_regions.package_id
+    WHERE package_regions.region_key = ?
+    AND packages.owner_type = 'central'
+  `).all(BOGOR_KEY).map(r => r.owner_name);
+
+  const centralOwners = getOwnerRows(db, 'central')
+    .map(mapOwnerRow)
+    .filter(o => bogorOwnerNames.includes(o.ownerName));
+
+  const bogor = regions[0] || null;
 
   return {
-    summary: {
-      totalPackages: summaryRow.total_packages || 0,
-      totalPriorityPackages: summaryRow.total_priority_packages || 0,
-      totalPotentialWaste: summaryRow.total_potential_waste || 0,
-      totalBudget: summaryRow.total_budget || 0,
-      unmappedPackages: summaryRow.unmapped_packages || 0,
-      multiLocationPackages: summaryRow.multi_location_packages || 0,
+    summary: bogor ? {
+      totalPackages: bogor.totalPackages || 0,
+      totalPriorityPackages: bogor.totalPriorityPackages || 0,
+      totalPotentialWaste: bogor.totalPotentialWaste || 0,
+      totalBudget: bogor.totalBudget || 0,
+      unmappedPackages: bogor.unmappedPackages || 0,
+      multiLocationPackages: bogor.multiLocationPackages || 0,
+    } : {
+      totalPackages: 0,
+      totalPriorityPackages: 0,
+      totalPotentialWaste: 0,
+      totalBudget: 0,
+      unmappedPackages: 0,
+      multiLocationPackages: 0,
     },
-    legend: buildLegend(regions.map((region) => region.totalPotentialWaste)),
-    geo: getJsonAsset(db, 'audit_geojson', { type: 'FeatureCollection', features: [] }),
+
+    legend: buildLegend(
+      regions.map((region) => region.totalPotentialWaste)
+    ),
+
+    geo: getJsonAsset(
+      db,
+      'audit_geojson',
+      { type: 'FeatureCollection', features: [] }
+    ),
+
     regions,
+
     provinceView: {
-      legend: buildLegend(provinces.map((province) => province.totalPotentialWaste)),
-      geo: getJsonAsset(db, 'audit_province_geojson', { type: 'FeatureCollection', features: [] }),
+      legend: buildLegend(
+        provinces.map((province) => province.totalPotentialWaste)
+      ),
+
+      geo: getJsonAsset(
+        db,
+        'audit_province_geojson',
+        { type: 'FeatureCollection', features: [] }
+      ),
+
       provinces,
     },
+
     ownerLists: {
       central: centralOwners,
     },
